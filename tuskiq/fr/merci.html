@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merci | TUSKIQ</title>
+<meta name="description" content="Faites le point sur vos données en 5 minutes : score immédiat, puis une analyse personnalisée offerte par TUSKIQ, cabinet data et Business Intelligence à Abidjan.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-lang="fr" data-page="diagnostic">
+<header id="site-header"></header>
+<section class="section">
+  <div class="wrap" style="max-width:640px;">
+    <div id="diag"><div class="d-done"><div class="d-tick">✓</div><h3 id="ty-t"></h3><p id="ty-p"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"><a class="btn btn-primary" id="ty-wa" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a><a class="btn btn-ghost" href="index.html">Retour à l'accueil</a></div></div></div>
+  </div>
+</section>
+<footer id="site-footer"></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), c=(q.get("c")||"").slice(0,80) || "votre organisation";
+  var M={diag:["Merci, c'est bien reçu !", 'Nous analysons les réponses de {c} et vous envoyons votre diagnostic data personnalisé sous 48 h ouvrées.'],contact:['Merci pour votre message !', "L'équipe TUSKIQ vous recontacte sous 24 h ouvrées."]}[q.get("t")==="contact"?"contact":"diag"];
+  document.getElementById("ty-t").textContent=M[0];
+  document.getElementById("ty-p").textContent=M[1].replace("{c}",c);
+  document.getElementById("ty-wa").href="https://wa.me/2250778720687?text="+encodeURIComponent("Bonjour TUSKIQ, je viens d'envoyer ma demande pour {c}.".replace("{c}",c));
+})();
+</script>
+</body>
+</html>

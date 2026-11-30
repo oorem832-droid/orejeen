@@ -1,0 +1,24 @@
+{
+  "approved": false,
+  "currency": "XOF",
+  "note_fr": "Tarifs de lancement indicatifs, en cours de validation.",
+  "note_en": "Indicative launch prices, pending approval.",
+  "plans": [
+    {"code":"starter","name":"Starter","price_month":45000,"seats":3,"featured":false,
+     "for_fr":"Petites entreprises d’événementiel et de location.","for_en":"Small event and rental businesses.",
+     "features_fr":["Tableau de bord","Clients et suivi commercial","Devis","Événements","Inventaire de base","Rapports de base"],
+     "features_en":["Dashboard","Clients and basic CRM","Quotations","Events","Basic inventory","Basic reports"]},
+    {"code":"professional","name":"Professional","price_month":85000,"seats":10,"featured":true,
+     "for_fr":"Sociétés de production et de location en croissance.","for_en":"Growing production and rental companies.",
+     "features_fr":["Tout Starter","Réservations de matériel","Scan QR et code-barres","Affectation des équipes","Véhicules et livraisons","Sous-locations","Maintenance","Rapports avancés"],
+     "features_en":["Everything in Starter","Equipment reservations","QR and barcode scanning","Crew assignments","Vehicles and deliveries","Sub-rentals","Maintenance","Advanced reports"]},
+    {"code":"business","name":"Business","price_month":170000,"seats":30,"featured":false,
+     "for_fr":"Entreprises établies aux opérations importantes.","for_en":"Established companies with larger operations.",
+     "features_fr":["Tout Professional","Tableaux de bord opérationnels","Permissions avancées","Rapports financiers détaillés","Gestion des lieux","Flux personnalisables","Support prioritaire"],
+     "features_en":["Everything in Professional","Operational dashboards","Advanced permissions","Detailed financial reports","Venue management","Customisable workflows","Priority support"]},
+    {"code":"enterprise","name":"Enterprise","price_month":null,"seats":null,"featured":false,
+     "for_fr":"Grandes organisations, besoins sur mesure.","for_en":"Larger organisations with custom needs.",
+     "features_fr":["Limites sur mesure","Accompagnement au démarrage","Intégrations supplémentaires","Support dédié","Tarif négocié"],
+     "features_en":["Custom limits","Custom onboarding","Additional integrations","Dedicated support","Negotiated pricing"]}
+  ]
+}

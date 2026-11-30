@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vous avez trouvé la boîte ! | Orejeen</title>
+<meta name="description" content="Suivez JMA Production et TUSKIQ sur les réseaux et profitez de -10 %.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF8F3">
+<meta property="og:title" content="Vous avez trouvé la boîte 📦 | Orejeen">
+<meta property="og:description" content="Abonnez-vous et profitez de -10 %.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{--ink:#1D1B18;--muted:#55514A;--soft:#6B665E;--bg:#FBF8F3;--paper:#FFFFFF;--line:#ECE6DC;
+        --gold:#C98A2B;--gold-d:#9E6A1C;--kraft:#C99A62;--kraft-d:#A87A45;--wa:#1FA855}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+  .bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .bg span{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+  .bg .a{width:300px;height:300px;background:#FBE3C4;top:-110px;right:-110px}
+  .bg .b{width:260px;height:260px;background:#DCEBF7;top:380px;left:-150px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 2px}
+  .logo{display:flex;align-items:center;gap:7px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.4px}
+  .logo svg{width:22px;height:22px}
+  .chip{font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--soft)}
+
+  /* ---------- hero: the box + welcome, side by side ---------- */
+  .hero{display:flex;align-items:center;gap:12px;padding:10px 0 4px}
+  .stage{position:relative;flex:none;width:92px;height:96px}
+  .rays{position:absolute;left:50%;top:58%;width:150px;height:150px;transform:translate(-50%,-50%) scale(.4);opacity:0;border-radius:50%;
+        background:repeating-conic-gradient(from 0deg,rgba(201,138,43,.2) 0 10deg,transparent 10deg 30deg);animation:rays .9s ease-out .35s forwards,spin 18s linear 1.3s infinite}
+  @keyframes rays{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  @keyframes spin{to{transform:translate(-50%,-50%) scale(1) rotate(360deg)}}
+  .box{position:absolute;left:12px;bottom:4px;width:68px;height:68px;animation:shake .45s ease-in-out}
+  .box .body{position:absolute;inset:16px 0 0 0;background:linear-gradient(180deg,var(--kraft),var(--kraft-d));border-radius:5px;box-shadow:0 10px 18px rgba(120,80,30,.25)}
+  .box .body::before,.box .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:11px;transform:translateX(-50%);background:rgba(255,255,255,.2)}
+  .box .body i{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-style:normal;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;color:rgba(80,50,15,.55)}
+  .box .lid{position:absolute;left:-5px;right:-5px;top:7px;height:13px;border-radius:4px;background:linear-gradient(180deg,#D8AC73,var(--kraft));transform-origin:10% 100%;animation:lid .7s cubic-bezier(.3,1.6,.5,1) .3s forwards}
+  @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+  @keyframes lid{to{transform:translateY(-16px) rotate(-26deg)}}
+  .burst{position:absolute;left:46px;top:50px}
+  .burst b{position:absolute;width:6px;height:9px;border-radius:2px;opacity:0;animation:pop 1.3s cubic-bezier(.15,.7,.3,1) forwards}
+  @keyframes pop{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+  .kicker{display:block;white-space:nowrap;font-weight:700;font-size:clamp(10px,3.1vw,12px);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}
+  h1{margin:4px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(25px,7.4vw,31px);line-height:1.02;letter-spacing:-.8px}
+  h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(transparent 62%,#F6D9A8 62%);padding:0 3px}
+
+  /* offer strip */
+  .offer{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px;border-radius:14px;background:var(--ink);color:#fff;font-size:13.5px;line-height:1.3}
+  .offer b{flex:none;display:grid;place-items:center;min-width:46px;height:34px;padding:0 6px;border-radius:9px;background:var(--gold);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px}
+  .offer strong{color:#F6D9A8}
+
+  /* ---------- the 4 businesses + socials ---------- */
+  .follow{margin:12px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;letter-spacing:-.3px}
+  .follow span{font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:var(--soft);letter-spacing:0}
+  .brands{display:grid;gap:7px;margin-top:8px}
+  .brand{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:9px;align-items:center;padding:8px 8px 8px 9px;border-radius:15px;background:var(--paper);border:1px solid var(--line)}
+  .brand .bd{width:36px;height:36px;border-radius:10px;font-size:12px!important;display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:13px;color:#fff}
+  .brand .nm{min-width:0;line-height:1.15}
+  .brand .nm b{display:block;font-size:14.5px;line-height:1.1}
+  .brand .nm small{display:none;font-size:11.5px;margin-top:2px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icons{display:flex;gap:5px}
+  .icons a{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;transition:transform .15s}
+  .icons a:active{transform:scale(.92)}
+  .icons svg{width:20px;height:20px}
+  @media (min-width:400px){.brand .nm small{display:block}}
+  .brand.many{column-gap:8px}
+  .brand.many .icons{gap:4px}
+  .brand.many .icons a{width:clamp(31px,calc((100vw - 214px) / 5),40px);height:clamp(31px,calc((100vw - 214px) / 5),40px);border-radius:10px}
+  .brand.many .icons svg{width:clamp(16px,4.6vw,20px);height:clamp(16px,4.6vw,20px)}
+  .brand.many .nm b{font-size:clamp(13px,3.7vw,14.5px)}
+
+  .i-tt{background:#111}.i-fb{background:#1877F2}.i-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+  .i-yt{background:#E62117}.i-li{background:#0A66C2}.i-wa{background:var(--wa)}.i-web{background:var(--gold)}
+
+  /* main WhatsApp CTA */
+  .wa{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:15px;background:var(--wa);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 22px rgba(31,168,85,.3)}
+  .wa svg{width:22px;height:22px}
+
+  /* ---------- below the fold ---------- */
+  h2{margin:28px 0 10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:21px;letter-spacing:-.4px}
+  .svc{display:grid;gap:10px}
+  .svc a,.svc div{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+  .svc .bd{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:13px;color:#fff}
+  .svc .tx{flex:1;min-width:0}
+  .svc b{display:block;font-size:15.5px}
+  .svc small{display:block;font-size:13px;line-height:1.4;color:var(--soft)}
+  .svc .go{color:var(--gold);font-weight:800;font-size:18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font:700 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+  .btn2 svg{width:18px;height:18px}
+  .share{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+  .share .qr{flex:none;width:132px;height:132px;padding:6px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+  .share .qr svg{display:block;width:100%;height:100%}
+  .sh-tx b{display:block;font-size:15px}
+  .sh-tx small{display:block;margin:4px 0 10px;font-size:13px;line-height:1.4;color:var(--soft)}
+  .sh-btn{width:100%;min-height:44px;font-size:14px}
+  @media (max-width:350px){.share{flex-direction:column;text-align:center}}
+  footer{text-align:center;padding:26px 0 6px;font-size:12.5px;color:var(--soft)}
+  footer .dots{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
+  footer .dots i{width:8px;height:8px;border-radius:50%}
+
+  @media (max-width:350px){.stage{width:76px}.box{transform:scale(.85);transform-origin:left bottom}h1{font-size:23px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.box .lid{transform:translateY(-16px) rotate(-26deg)}.rays{opacity:1;transform:translate(-50%,-50%)}}
+</style>
+<meta property="og:image" content="https://orejeen.com/orejeen-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orejeen : TuskIQ, JMA Production, Le Seuil et LOGISTIQ à Abidjan">
+<meta property="og:site_name" content="Orejeen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orejeen.com/orejeen-share.jpg">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+<main class="wrap">
+
+  <div class="top">
+    <a class="logo" href="/" aria-label="Orejeen">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="25" r="5" fill="#C98A2B"/><path d="M16 20V12M16 14C16 9 10 8 7 7M16 14C16 9 22 8 25 7M16 12V5" stroke="#1D1B18" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="7" cy="7" r="3" fill="#3B5BDB"/><circle cx="16" cy="4.5" r="3" fill="#E8692A"/><circle cx="25" cy="7" r="3" fill="#3A8A78"/></svg>
+      orejeen
+    </a>
+    <span class="chip">📍 Abidjan</span>
+  </div>
+
+  <section class="hero">
+    <div class="stage" aria-hidden="true">
+      <div class="rays"></div><div class="burst" id="burst"></div>
+      <div class="box"><div class="lid"></div><div class="body"><i>?</i></div></div>
+    </div>
+    <div>
+      <span class="kicker">Bravo, vous êtes curieux 😉</span>
+      <h1>Vous avez trouvé <em>la boîte</em> !</h1>
+    </div>
+  </section>
+
+  <div class="offer"><b>-10 %</b><span>Abonnez-vous, envoyez-nous une capture sur WhatsApp et <strong>profitez de -10 %</strong> sur votre première prestation.</span></div>
+
+  <p class="follow">Abonnez-vous 👇</p>
+
+  <div class="brands">
+    <!-- JMA PRODUCTION -->
+    <div class="brand many">
+      <span class="bd" style="background:#14110d;color:#d4b06a">JMA</span>
+      <span class="nm"><b>JMA Production</b><small>Photo, vidéo &amp; livestreaming</small></span>
+      <div class="icons">
+        <a class="i-tt" href="https://www.tiktok.com/@realtime_production" target="_blank" rel="noopener" aria-label="JMA Production sur TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5.1-2.8-.3-4-1.1v6.3c0 3.5-2.6 5.9-5.8 5.9A5.7 5.7 0 0 1 5 15.3c0-3.5 2.9-6 6.4-5.6v3.2c-1.6-.4-3.2.6-3.2 2.3 0 1.4 1.1 2.5 2.5 2.5 1.6 0 2.6-1.1 2.6-2.9V3h3.3z"/></svg></a>
+        <a class="i-fb" href="https://www.facebook.com/share/1FfkHhF4JV/" target="_blank" rel="noopener" aria-label="JMA Production sur Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.5V4.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.1H7.6v3h2.5V21h3.4z"/></svg></a>
+        <a class="i-ig" href="https://www.instagram.com/jmaproductionuk" target="_blank" rel="noopener" aria-label="JMA Production sur Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="i-yt" href="https://www.youtube.com/@jmapro?sub_confirmation=1" target="_blank" rel="noopener" aria-label="JMA Production sur YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
+        <a class="i-li" href="https://www.linkedin.com/company/jma-production-ci/" target="_blank" rel="noopener" aria-label="JMA Production sur LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4z"/></svg></a>
+      </div>
+    </div>
+    <!-- LE SEUIL -->
+    <div class="brand">
+      <span class="bd" style="background:#2D4733;padding:0;overflow:hidden"><img src="/leseuil/mark.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></span>
+      <span class="nm"><b>Le Seuil</b><small>Bien-être psychologique</small></span>
+      <div class="icons">
+        <a class="i-yt" href="https://www.youtube.com/@leseuildigital?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Le Seuil sur YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
+      </div>
+    </div>
+    <!-- TUSKIQ -->
+    <div class="brand">
+      <span class="bd" style="background:#0B2545">IQ</span>
+      <span class="nm"><b>TUSKIQ</b><small>Décidez mieux grâce à vos données</small></span>
+      <div class="icons"><a class="i-web" href="/tuskiq/fr/" aria-label="Site de TUSKIQ" style="width:auto;padding:0 12px;gap:6px;display:flex;align-items:center;font-weight:700;font-size:13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Site web</a></div>
+    </div>
+    <!-- LOGISTIQ -->
+    <div class="brand">
+      <span class="bd" style="background:#10182B;color:#5FD3C6">LQ</span>
+      <span class="nm"><b>LOGISTIQ</b><small>Logiciel pour l’événementiel et la location</small></span>
+      <div class="icons"><a class="i-web" href="/logistiq/" aria-label="Site de LOGISTIQ" style="width:auto;padding:0 12px;gap:6px;display:flex;align-items:center;font-weight:700;font-size:13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Site web</a></div>
+    </div>
+  </div>
+
+  <a class="wa" href="https://wa.me/2250778720687?text=Bonjour%20!%20J%27ai%20trouv%C3%A9%20la%20bo%C3%AEte%20%F0%9F%93%A6%20Je%20me%20suis%20abonn%C3%A9(e)%2C%20voici%20ma%20capture%20pour%20mes%20-10%20%25." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+    Réclamer mes -10 % sur WhatsApp
+  </a>
+
+  <!-- ===== below the first screen ===== -->
+  <h2>Ce que nous faisons</h2>
+  <div class="svc">
+    <a href="/jma/"><span class="bd" style="background:#14110d;color:#d4b06a">JMA</span><span class="tx"><b>JMA Production</b><small>Photo, vidéo, drone, livestreaming, montage, podcast et 360 Photo Booth pour tous vos événements.</small></span><span class="go" aria-hidden="true">→</span></a>
+    <a href="/tuskiq/fr/"><span class="bd" style="background:#0B2545">IQ</span><span class="tx"><b>TUSKIQ</b><small>Nous transformons les données de votre entreprise en décisions claires : savoir ce qui marche, réduire vos coûts, vendre plus et gagner du temps. Nous formons aussi vos équipes.</small></span><span class="go" aria-hidden="true">→</span></a>
+    <a href="/leseuil/"><span class="bd" style="background:#2D4733;padding:0;overflow:hidden"><img src="/leseuil/mark.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></span><span class="tx"><b>Le Seuil</b><small>Bien-être psychologique : ressources fiables, journal personnel et programmes guidés inspirés des TCC.</small></span><span class="go" aria-hidden="true">→</span></a>
+    <a href="/logistiq/"><span class="bd" style="background:#10182B;color:#5FD3C6">LQ</span><span class="tx"><b>LOGISTIQ</b><small>Le logiciel des entreprises d’événementiel et de location de matériel : devis, événements, inventaire, équipes et transport au même endroit. Conçu par Tusk IQ.</small></span><span class="go" aria-hidden="true">→</span></a>
+  </div>
+
+  <h2>Nous contacter</h2>
+  <div class="row2">
+    <a class="btn2" href="tel:+2250778720687"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+    <button class="btn2" type="button" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Enregistrer</button>
+  </div>
+
+
+  <h2>Partagez la boîte</h2>
+  <div class="share">
+    <div class="qr"><svg viewBox="-3 -3 35 35" role="img" aria-label="QR code vers orejeen.com/boite" shape-rendering="crispEdges"><rect x="-3" y="-3" width="35" height="35" fill="#fff"/><g fill="#000"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="5" y="0" width="1.02" height="1.02"/><rect x="6" y="0" width="1.02" height="1.02"/><rect x="8" y="0" width="1.02" height="1.02"/><rect x="11" y="0" width="1.02" height="1.02"/><rect x="16" y="0" width="1.02" height="1.02"/><rect x="17" y="0" width="1.02" height="1.02"/><rect x="19" y="0" width="1.02" height="1.02"/><rect x="20" y="0" width="1.02" height="1.02"/><rect x="22" y="0" width="1.02" height="1.02"/><rect x="23" y="0" width="1.02" height="1.02"/><rect x="24" y="0" width="1.02" height="1.02"/><rect x="25" y="0" width="1.02" height="1.02"/><rect x="26" y="0" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="28" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="8" y="1" width="1.02" height="1.02"/><rect x="9" y="1" width="1.02" height="1.02"/><rect x="12" y="1" width="1.02" height="1.02"/><rect x="13" y="1" width="1.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="15" y="1" width="1.02" height="1.02"/><rect x="16" y="1" width="1.02" height="1.02"/><rect x="20" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="28" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="2" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="9" y="2" width="1.02" height="1.02"/><rect x="16" y="2" width="1.02" height="1.02"/><rect x="22" y="2" width="1.02" height="1.02"/><rect x="24" y="2" width="1.02" height="1.02"/><rect x="25" y="2" width="1.02" height="1.02"/><rect x="26" y="2" width="1.02" height="1.02"/><rect x="28" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="2" y="3" width="1.02" height="1.02"/><rect x="3" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="6" y="3" width="1.02" height="1.02"/><rect x="9" y="3" width="1.02" height="1.02"/><rect x="12" y="3" width="1.02" height="1.02"/><rect x="13" y="3" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="16" y="3" width="1.02" height="1.02"/><rect x="17" y="3" width="1.02" height="1.02"/><rect x="20" y="3" width="1.02" height="1.02"/><rect x="22" y="3" width="1.02" height="1.02"/><rect x="24" y="3" width="1.02" height="1.02"/><rect x="25" y="3" width="1.02" height="1.02"/><rect x="26" y="3" width="1.02" height="1.02"/><rect x="28" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="2" y="4" width="1.02" height="1.02"/><rect x="3" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="12" y="4" width="1.02" height="1.02"/><rect x="13" y="4" width="1.02" height="1.02"/><rect x="16" y="4" width="1.02" height="1.02"/><rect x="17" y="4" width="1.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="19" y="4" width="1.02" height="1.02"/><rect x="20" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="24" y="4" width="1.02" height="1.02"/><rect x="25" y="4" width="1.02" height="1.02"/><rect x="26" y="4" width="1.02" height="1.02"/><rect x="28" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="16" y="5" width="1.02" height="1.02"/><rect x="17" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="28" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="1.02" height="1.02"/><rect x="1" y="6" width="1.02" height="1.02"/><rect x="2" y="6" width="1.02" height="1.02"/><rect x="3" y="6" width="1.02" height="1.02"/><rect x="4" y="6" width="1.02" height="1.02"/><rect x="5" y="6" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="8" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="6" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="16" y="6" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="20" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="23" y="6" width="1.02" height="1.02"/><rect x="24" y="6" width="1.02" height="1.02"/><rect x="25" y="6" width="1.02" height="1.02"/><rect x="26" y="6" width="1.02" height="1.02"/><rect x="27" y="6" width="1.02" height="1.02"/><rect x="28" y="6" width="1.02" height="1.02"/><rect x="10" y="7" width="1.02" height="1.02"/><rect x="11" y="7" width="1.02" height="1.02"/><rect x="12" y="7" width="1.02" height="1.02"/><rect x="17" y="7" width="1.02" height="1.02"/><rect x="18" y="7" width="1.02" height="1.02"/><rect x="19" y="7" width="1.02" height="1.02"/><rect x="1" y="8" width="1.02" height="1.02"/><rect x="6" y="8" width="1.02" height="1.02"/><rect x="7" y="8" width="1.02" height="1.02"/><rect x="8" y="8" width="1.02" height="1.02"/><rect x="12" y="8" width="1.02" height="1.02"/><rect x="13" y="8" width="1.02" height="1.02"/><rect x="16" y="8" width="1.02" height="1.02"/><rect x="21" y="8" width="1.02" height="1.02"/><rect x="27" y="8" width="1.02" height="1.02"/><rect x="28" y="8" width="1.02" height="1.02"/><rect x="0" y="9" width="1.02" height="1.02"/><rect x="1" y="9" width="1.02" height="1.02"/><rect x="3" y="9" width="1.02" height="1.02"/><rect x="4" y="9" width="1.02" height="1.02"/><rect x="7" y="9" width="1.02" height="1.02"/><rect x="8" y="9" width="1.02" height="1.02"/><rect x="9" y="9" width="1.02" height="1.02"/><rect x="10" y="9" width="1.02" height="1.02"/><rect x="11" y="9" width="1.02" height="1.02"/><rect x="12" y="9" width="1.02" height="1.02"/><rect x="13" y="9" width="1.02" height="1.02"/><rect x="14" y="9" width="1.02" height="1.02"/><rect x="16" y="9" width="1.02" height="1.02"/><rect x="17" y="9" width="1.02" height="1.02"/><rect x="18" y="9" width="1.02" height="1.02"/><rect x="23" y="9" width="1.02" height="1.02"/><rect x="24" y="9" width="1.02" height="1.02"/><rect x="25" y="9" width="1.02" height="1.02"/><rect x="27" y="9" width="1.02" height="1.02"/><rect x="0" y="10" width="1.02" height="1.02"/><rect x="1" y="10" width="1.02" height="1.02"/><rect x="2" y="10" width="1.02" height="1.02"/><rect x="3" y="10" width="1.02" height="1.02"/><rect x="4" y="10" width="1.02" height="1.02"/><rect x="5" y="10" width="1.02" height="1.02"/><rect x="6" y="10" width="1.02" height="1.02"/><rect x="10" y="10" width="1.02" height="1.02"/><rect x="11" y="10" width="1.02" height="1.02"/><rect x="12" y="10" width="1.02" height="1.02"/><rect x="15" y="10" width="1.02" height="1.02"/><rect x="17" y="10" width="1.02" height="1.02"/><rect x="18" y="10" width="1.02" height="1.02"/><rect x="19" y="10" width="1.02" height="1.02"/><rect x="21" y="10" width="1.02" height="1.02"/><rect x="22" y="10" width="1.02" height="1.02"/><rect x="23" y="10" width="1.02" height="1.02"/><rect x="25" y="10" width="1.02" height="1.02"/><rect x="26" y="10" width="1.02" height="1.02"/><rect x="0" y="11" width="1.02" height="1.02"/><rect x="2" y="11" width="1.02" height="1.02"/><rect x="3" y="11" width="1.02" height="1.02"/><rect x="10" y="11" width="1.02" height="1.02"/><rect x="14" y="11" width="1.02" height="1.02"/><rect x="18" y="11" width="1.02" height="1.02"/><rect x="19" y="11" width="1.02" height="1.02"/><rect x="20" y="11" width="1.02" height="1.02"/><rect x="22" y="11" width="1.02" height="1.02"/><rect x="23" y="11" width="1.02" height="1.02"/><rect x="25" y="11" width="1.02" height="1.02"/><rect x="1" y="12" width="1.02" height="1.02"/><rect x="3" y="12" width="1.02" height="1.02"/><rect x="4" y="12" width="1.02" height="1.02"/><rect x="5" y="12" width="1.02" height="1.02"/><rect x="6" y="12" width="1.02" height="1.02"/><rect x="8" y="12" width="1.02" height="1.02"/><rect x="9" y="12" width="1.02" height="1.02"/><rect x="10" y="12" width="1.02" height="1.02"/><rect x="11" y="12" width="1.02" height="1.02"/><rect x="12" y="12" width="1.02" height="1.02"/><rect x="13" y="12" width="1.02" height="1.02"/><rect x="14" y="12" width="1.02" height="1.02"/><rect x="16" y="12" width="1.02" height="1.02"/><rect x="21" y="12" width="1.02" height="1.02"/><rect x="22" y="12" width="1.02" height="1.02"/><rect x="25" y="12" width="1.02" height="1.02"/><rect x="27" y="12" width="1.02" height="1.02"/><rect x="0" y="13" width="1.02" height="1.02"/><rect x="4" y="13" width="1.02" height="1.02"/><rect x="7" y="13" width="1.02" height="1.02"/><rect x="8" y="13" width="1.02" height="1.02"/><rect x="14" y="13" width="1.02" height="1.02"/><rect x="18" y="13" width="1.02" height="1.02"/><rect x="19" y="13" width="1.02" height="1.02"/><rect x="20" y="13" width="1.02" height="1.02"/><rect x="22" y="13" width="1.02" height="1.02"/><rect x="24" y="13" width="1.02" height="1.02"/><rect x="25" y="13" width="1.02" height="1.02"/><rect x="28" y="13" width="1.02" height="1.02"/><rect x="0" y="14" width="1.02" height="1.02"/><rect x="2" y="14" width="1.02" height="1.02"/><rect x="3" y="14" width="1.02" height="1.02"/><rect x="4" y="14" width="1.02" height="1.02"/><rect x="5" y="14" width="1.02" height="1.02"/><rect x="6" y="14" width="1.02" height="1.02"/><rect x="8" y="14" width="1.02" height="1.02"/><rect x="9" y="14" width="1.02" height="1.02"/><rect x="10" y="14" width="1.02" height="1.02"/><rect x="13" y="14" width="1.02" height="1.02"/><rect x="14" y="14" width="1.02" height="1.02"/><rect x="15" y="14" width="1.02" height="1.02"/><rect x="16" y="14" width="1.02" height="1.02"/><rect x="18" y="14" width="1.02" height="1.02"/><rect x="20" y="14" width="1.02" height="1.02"/><rect x="21" y="14" width="1.02" height="1.02"/><rect x="22" y="14" width="1.02" height="1.02"/><rect x="23" y="14" width="1.02" height="1.02"/><rect x="0" y="15" width="1.02" height="1.02"/><rect x="1" y="15" width="1.02" height="1.02"/><rect x="9" y="15" width="1.02" height="1.02"/><rect x="10" y="15" width="1.02" height="1.02"/><rect x="11" y="15" width="1.02" height="1.02"/><rect x="13" y="15" width="1.02" height="1.02"/><rect x="16" y="15" width="1.02" height="1.02"/><rect x="19" y="15" width="1.02" height="1.02"/><rect x="21" y="15" width="1.02" height="1.02"/><rect x="22" y="15" width="1.02" height="1.02"/><rect x="24" y="15" width="1.02" height="1.02"/><rect x="25" y="15" width="1.02" height="1.02"/><rect x="26" y="15" width="1.02" height="1.02"/><rect x="27" y="15" width="1.02" height="1.02"/><rect x="1" y="16" width="1.02" height="1.02"/><rect x="3" y="16" width="1.02" height="1.02"/><rect x="6" y="16" width="1.02" height="1.02"/><rect x="7" y="16" width="1.02" height="1.02"/><rect x="9" y="16" width="1.02" height="1.02"/><rect x="10" y="16" width="1.02" height="1.02"/><rect x="11" y="16" width="1.02" height="1.02"/><rect x="12" y="16" width="1.02" height="1.02"/><rect x="13" y="16" width="1.02" height="1.02"/><rect x="18" y="16" width="1.02" height="1.02"/><rect x="19" y="16" width="1.02" height="1.02"/><rect x="25" y="16" width="1.02" height="1.02"/><rect x="26" y="16" width="1.02" height="1.02"/><rect x="27" y="16" width="1.02" height="1.02"/><rect x="0" y="17" width="1.02" height="1.02"/><rect x="1" y="17" width="1.02" height="1.02"/><rect x="5" y="17" width="1.02" height="1.02"/><rect x="10" y="17" width="1.02" height="1.02"/><rect x="11" y="17" width="1.02" height="1.02"/><rect x="12" y="17" width="1.02" height="1.02"/><rect x="16" y="17" width="1.02" height="1.02"/><rect x="21" y="17" width="1.02" height="1.02"/><rect x="22" y="17" width="1.02" height="1.02"/><rect x="23" y="17" width="1.02" height="1.02"/><rect x="24" y="17" width="1.02" height="1.02"/><rect x="25" y="17" width="1.02" height="1.02"/><rect x="26" y="17" width="1.02" height="1.02"/><rect x="28" y="17" width="1.02" height="1.02"/><rect x="0" y="18" width="1.02" height="1.02"/><rect x="1" y="18" width="1.02" height="1.02"/><rect x="3" y="18" width="1.02" height="1.02"/><rect x="4" y="18" width="1.02" height="1.02"/><rect x="5" y="18" width="1.02" height="1.02"/><rect x="6" y="18" width="1.02" height="1.02"/><rect x="9" y="18" width="1.02" height="1.02"/><rect x="11" y="18" width="1.02" height="1.02"/><rect x="14" y="18" width="1.02" height="1.02"/><rect x="16" y="18" width="1.02" height="1.02"/><rect x="17" y="18" width="1.02" height="1.02"/><rect x="19" y="18" width="1.02" height="1.02"/><rect x="23" y="18" width="1.02" height="1.02"/><rect x="26" y="18" width="1.02" height="1.02"/><rect x="28" y="18" width="1.02" height="1.02"/><rect x="0" y="19" width="1.02" height="1.02"/><rect x="2" y="19" width="1.02" height="1.02"/><rect x="4" y="19" width="1.02" height="1.02"/><rect x="8" y="19" width="1.02" height="1.02"/><rect x="10" y="19" width="1.02" height="1.02"/><rect x="12" y="19" width="1.02" height="1.02"/><rect x="13" y="19" width="1.02" height="1.02"/><rect x="15" y="19" width="1.02" height="1.02"/><rect x="16" y="19" width="1.02" height="1.02"/><rect x="20" y="19" width="1.02" height="1.02"/><rect x="21" y="19" width="1.02" height="1.02"/><rect x="22" y="19" width="1.02" height="1.02"/><rect x="24" y="19" width="1.02" height="1.02"/><rect x="27" y="19" width="1.02" height="1.02"/><rect x="0" y="20" width="1.02" height="1.02"/><rect x="3" y="20" width="1.02" height="1.02"/><rect x="4" y="20" width="1.02" height="1.02"/><rect x="6" y="20" width="1.02" height="1.02"/><rect x="8" y="20" width="1.02" height="1.02"/><rect x="11" y="20" width="1.02" height="1.02"/><rect x="13" y="20" width="1.02" height="1.02"/><rect x="14" y="20" width="1.02" height="1.02"/><rect x="17" y="20" width="1.02" height="1.02"/><rect x="20" y="20" width="1.02" height="1.02"/><rect x="21" y="20" width="1.02" height="1.02"/><rect x="22" y="20" width="1.02" height="1.02"/><rect x="23" y="20" width="1.02" height="1.02"/><rect x="24" y="20" width="1.02" height="1.02"/><rect x="26" y="20" width="1.02" height="1.02"/><rect x="27" y="20" width="1.02" height="1.02"/><rect x="28" y="20" width="1.02" height="1.02"/><rect x="8" y="21" width="1.02" height="1.02"/><rect x="10" y="21" width="1.02" height="1.02"/><rect x="11" y="21" width="1.02" height="1.02"/><rect x="12" y="21" width="1.02" height="1.02"/><rect x="15" y="21" width="1.02" height="1.02"/><rect x="16" y="21" width="1.02" height="1.02"/><rect x="17" y="21" width="1.02" height="1.02"/><rect x="18" y="21" width="1.02" height="1.02"/><rect x="20" y="21" width="1.02" height="1.02"/><rect x="24" y="21" width="1.02" height="1.02"/><rect x="25" y="21" width="1.02" height="1.02"/><rect x="26" y="21" width="1.02" height="1.02"/><rect x="0" y="22" width="1.02" height="1.02"/><rect x="1" y="22" width="1.02" height="1.02"/><rect x="2" y="22" width="1.02" height="1.02"/><rect x="3" y="22" width="1.02" height="1.02"/><rect x="4" y="22" width="1.02" height="1.02"/><rect x="5" y="22" width="1.02" height="1.02"/><rect x="6" y="22" width="1.02" height="1.02"/><rect x="8" y="22" width="1.02" height="1.02"/><rect x="9" y="22" width="1.02" height="1.02"/><rect x="11" y="22" width="1.02" height="1.02"/><rect x="12" y="22" width="1.02" height="1.02"/><rect x="13" y="22" width="1.02" height="1.02"/><rect x="15" y="22" width="1.02" height="1.02"/><rect x="17" y="22" width="1.02" height="1.02"/><rect x="19" y="22" width="1.02" height="1.02"/><rect x="20" y="22" width="1.02" height="1.02"/><rect x="22" y="22" width="1.02" height="1.02"/><rect x="24" y="22" width="1.02" height="1.02"/><rect x="0" y="23" width="1.02" height="1.02"/><rect x="6" y="23" width="1.02" height="1.02"/><rect x="9" y="23" width="1.02" height="1.02"/><rect x="10" y="23" width="1.02" height="1.02"/><rect x="13" y="23" width="1.02" height="1.02"/><rect x="14" y="23" width="1.02" height="1.02"/><rect x="15" y="23" width="1.02" height="1.02"/><rect x="16" y="23" width="1.02" height="1.02"/><rect x="17" y="23" width="1.02" height="1.02"/><rect x="18" y="23" width="1.02" height="1.02"/><rect x="19" y="23" width="1.02" height="1.02"/><rect x="20" y="23" width="1.02" height="1.02"/><rect x="24" y="23" width="1.02" height="1.02"/><rect x="25" y="23" width="1.02" height="1.02"/><rect x="28" y="23" width="1.02" height="1.02"/><rect x="0" y="24" width="1.02" height="1.02"/><rect x="2" y="24" width="1.02" height="1.02"/><rect x="3" y="24" width="1.02" height="1.02"/><rect x="4" y="24" width="1.02" height="1.02"/><rect x="6" y="24" width="1.02" height="1.02"/><rect x="9" y="24" width="1.02" height="1.02"/><rect x="13" y="24" width="1.02" height="1.02"/><rect x="17" y="24" width="1.02" height="1.02"/><rect x="19" y="24" width="1.02" height="1.02"/><rect x="20" y="24" width="1.02" height="1.02"/><rect x="21" y="24" width="1.02" height="1.02"/><rect x="22" y="24" width="1.02" height="1.02"/><rect x="23" y="24" width="1.02" height="1.02"/><rect x="24" y="24" width="1.02" height="1.02"/><rect x="0" y="25" width="1.02" height="1.02"/><rect x="2" y="25" width="1.02" height="1.02"/><rect x="3" y="25" width="1.02" height="1.02"/><rect x="4" y="25" width="1.02" height="1.02"/><rect x="6" y="25" width="1.02" height="1.02"/><rect x="10" y="25" width="1.02" height="1.02"/><rect x="12" y="25" width="1.02" height="1.02"/><rect x="13" y="25" width="1.02" height="1.02"/><rect x="14" y="25" width="1.02" height="1.02"/><rect x="18" y="25" width="1.02" height="1.02"/><rect x="19" y="25" width="1.02" height="1.02"/><rect x="20" y="25" width="1.02" height="1.02"/><rect x="23" y="25" width="1.02" height="1.02"/><rect x="25" y="25" width="1.02" height="1.02"/><rect x="26" y="25" width="1.02" height="1.02"/><rect x="27" y="25" width="1.02" height="1.02"/><rect x="0" y="26" width="1.02" height="1.02"/><rect x="2" y="26" width="1.02" height="1.02"/><rect x="3" y="26" width="1.02" height="1.02"/><rect x="4" y="26" width="1.02" height="1.02"/><rect x="6" y="26" width="1.02" height="1.02"/><rect x="9" y="26" width="1.02" height="1.02"/><rect x="10" y="26" width="1.02" height="1.02"/><rect x="12" y="26" width="1.02" height="1.02"/><rect x="14" y="26" width="1.02" height="1.02"/><rect x="15" y="26" width="1.02" height="1.02"/><rect x="16" y="26" width="1.02" height="1.02"/><rect x="19" y="26" width="1.02" height="1.02"/><rect x="20" y="26" width="1.02" height="1.02"/><rect x="21" y="26" width="1.02" height="1.02"/><rect x="22" y="26" width="1.02" height="1.02"/><rect x="23" y="26" width="1.02" height="1.02"/><rect x="24" y="26" width="1.02" height="1.02"/><rect x="25" y="26" width="1.02" height="1.02"/><rect x="26" y="26" width="1.02" height="1.02"/><rect x="27" y="26" width="1.02" height="1.02"/><rect x="0" y="27" width="1.02" height="1.02"/><rect x="6" y="27" width="1.02" height="1.02"/><rect x="8" y="27" width="1.02" height="1.02"/><rect x="9" y="27" width="1.02" height="1.02"/><rect x="13" y="27" width="1.02" height="1.02"/><rect x="16" y="27" width="1.02" height="1.02"/><rect x="21" y="27" width="1.02" height="1.02"/><rect x="22" y="27" width="1.02" height="1.02"/><rect x="24" y="27" width="1.02" height="1.02"/><rect x="25" y="27" width="1.02" height="1.02"/><rect x="26" y="27" width="1.02" height="1.02"/><rect x="28" y="27" width="1.02" height="1.02"/><rect x="0" y="28" width="1.02" height="1.02"/><rect x="1" y="28" width="1.02" height="1.02"/><rect x="2" y="28" width="1.02" height="1.02"/><rect x="3" y="28" width="1.02" height="1.02"/><rect x="4" y="28" width="1.02" height="1.02"/><rect x="5" y="28" width="1.02" height="1.02"/><rect x="6" y="28" width="1.02" height="1.02"/><rect x="9" y="28" width="1.02" height="1.02"/><rect x="11" y="28" width="1.02" height="1.02"/><rect x="12" y="28" width="1.02" height="1.02"/><rect x="13" y="28" width="1.02" height="1.02"/><rect x="14" y="28" width="1.02" height="1.02"/><rect x="15" y="28" width="1.02" height="1.02"/><rect x="17" y="28" width="1.02" height="1.02"/><rect x="19" y="28" width="1.02" height="1.02"/><rect x="21" y="28" width="1.02" height="1.02"/><rect x="24" y="28" width="1.02" height="1.02"/><rect x="26" y="28" width="1.02" height="1.02"/></g></svg></div>
+    <div class="sh-tx">
+      <b>Montrez ce code à vos proches</b>
+      <small>Ils le scannent avec leur téléphone et découvrent la surprise.</small>
+      <button type="button" class="btn2 sh-btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Partager le lien</span></button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="dots" aria-hidden="true"><i style="background:#3B5BDB"></i><i style="background:#E8692A"></i><i style="background:#3A8A78"></i><i style="background:#178C9C"></i></div>
+    Offre valable une fois par client sur une nouvelle prestation.<br>© 2026 Orejeen · Abidjan
+  </footer>
+</main>
+<script>
+  (function(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var b=document.getElementById('burst'), cols=['#C98A2B','#3B5BDB','#E8692A','#3A8A78','#178C9C','#F6D9A8'];
+    for (var k=0;k<22;k++){
+      var e=document.createElement('b'), a=Math.random()*Math.PI*2, d=40+Math.random()*60;
+      e.style.background=cols[k%cols.length];
+      e.style.setProperty('--x',Math.cos(a)*d+'px'); e.style.setProperty('--y',(Math.sin(a)*d-30)+'px'); e.style.setProperty('--r',(Math.random()*720-360)+'deg');
+      e.style.animationDelay=(0.35+Math.random()*0.2)+'s'; b.appendChild(e);
+    }
+  })();
+  document.getElementById('save').addEventListener('click', function(){
+    var v=['BEGIN:VCARD','VERSION:3.0','N:;Orejeen;;;','FN:Orejeen','ORG:Orejeen','TEL;TYPE=CELL:+2250778720687','URL:https://orejeen.com/','END:VCARD'].join('\r\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'})); a.download='Orejeen.vcf';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  document.getElementById('share').addEventListener('click', function(){
+    var url='https://orejeen.com/boite', btn=this.querySelector('span');
+    if (navigator.share) { navigator.share({title:'Orejeen', text:'Découvrez ce qu\'il y a dans la boîte 📦', url:url}).catch(function(){}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ btn.textContent='Lien copié ✓'; setTimeout(function(){ btn.textContent='Partager le lien'; },1800); }).catch(function(){ prompt('Copiez le lien :', url); });
+  });
+</script>
+</body>
+</html>

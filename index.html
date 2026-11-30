@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orejeen | Data &amp; BI, photo, vidéo et bien-être à Abidjan</title>
+<meta name="description" content="Orejeen, à Abidjan (Côte d'Ivoire), réunit TuskIQ (data, Business Intelligence et formation), JMA Production (photo, vidéo et livestreaming pour vos événements), Le Seuil (bien-être psychologique) et LOGISTIQ (logiciel de gestion pour l’événementiel et la location de matériel).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#1D1B18; --muted:#55514A; --soft:#6B665E;
+    --bg:#FBF8F3; --paper:#FFFFFF; --line:#ECE6DC;
+    --root:#C98A2B;
+    --tusk:#3B5BDB; --tusk-t:#EDF1FD;
+    --jma:#E8692A;  --jma-t:#FDF0E8;
+    --seuil:#3A8A78;--seuil-t:#EAF4F1;
+    --logi:#24356B;--logi-t:#E8EBF5;
+    --lagoo:#178C9C;--lagoo-t:#E6F4F6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .display{font-family:'Bricolage Grotesque',sans-serif}
+  em.accent{font-family:Fraunces,serif;font-style:italic;font-weight:400;color:var(--root)}
+
+  /* soft background glow */
+  .glow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .glow span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+  .glow .g1{width:420px;height:420px;background:#FBE3C4;top:-120px;right:-80px}
+  .glow .g2{width:360px;height:360px;background:#DCEBF7;top:240px;left:-140px}
+  .glow .g3{width:300px;height:300px;background:#E2F1EA;top:420px;right:22%}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-bottom-color:var(--line)}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:25px;letter-spacing:-.5px}
+  .logo svg{width:30px;height:30px}
+  nav.links{display:flex;flex-wrap:wrap;gap:26px;font-size:15px;font-weight:500}
+  nav.links a{text-decoration:none;color:var(--muted)}
+  nav.links a:hover{color:var(--ink)}
+  .right{display:flex;align-items:center;gap:22px}
+  .lang{display:flex;gap:4px;padding:4px;background:#F0EBE2;border-radius:999px}
+  .lang button{font:inherit;font-size:13px;font-weight:700;min-width:44px;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+  .lang button[aria-pressed="true"]{background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  @media (max-width:760px){nav.links{display:none}}
+
+  /* hero */
+  .hero{position:relative}
+  .hero .wrap{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:64px;padding-bottom:80px}
+  .hero-text{flex:1 1 440px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--seuil);box-shadow:0 0 0 4px rgba(58,138,120,.18)}
+  h1{margin:22px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(46px,7.4vw,86px);line-height:.98;letter-spacing:-2.5px}
+  h1 span{display:block}
+  .intro{margin:26px 0 34px;font-size:20px;line-height:1.6;color:var(--muted);max-width:540px}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(29,27,24,.18)}
+  .btn.ghost{background:var(--paper);border:1px solid var(--line)}
+  .btn.ghost:hover{transform:translateY(-2px)}
+
+  .tree{flex:1 1 420px;max-width:600px;margin:0 auto}
+  .tree svg{width:100%;height:auto;overflow:visible}
+  .branch{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.4s cubic-bezier(.6,.1,.2,1) forwards}
+  .branch.b2{animation-delay:.15s}.branch.b3{animation-delay:.3s}.branch.b4{animation-delay:.45s}.branch.b5{animation-delay:.6s}
+  .node{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .6s ease forwards,float 6s ease-in-out infinite}
+  .n1{animation-delay:1.1s,1.8s}.n2{animation-delay:1.25s,2.4s}.n3{animation-delay:1.4s,2s}.n4{animation-delay:1.55s,2.7s}.n5{animation-delay:1.7s,2.2s}
+  .rootnode{opacity:0;animation:pop .6s ease .1s forwards}
+  .node text,.rootnode text{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;fill:var(--ink)}
+  .node text.sub{font-family:Inter,sans-serif;font-weight:500;font-size:12px;fill:var(--soft)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+  /* ticker */
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);overflow:hidden}
+  .track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+  .track ul{display:flex;margin:0;padding:0;list-style:none}
+  .track li{display:flex;align-items:center;gap:22px;padding:18px 22px 18px 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;white-space:nowrap}
+  .track li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--root);opacity:.6}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* sections */
+  section.block{padding:96px 0}
+  .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:44px}
+  .eyebrow{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--soft)}
+  h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-1.5px}
+  .head p.lead{margin:0;max-width:420px;font-size:17px;line-height:1.6;color:var(--muted)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:300px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+  a.card{text-decoration:none;color:inherit}
+  a.card:focus-visible{outline:3px solid var(--tusk);outline-offset:3px}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(29,27,24,.10)}
+  .card .icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+  .card .icon svg{width:28px;height:28px}
+  .card h3{margin:6px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.5px}
+  .card p{margin:0;font-size:16px;line-height:1.55;color:var(--muted);flex-grow:1}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+  .card .url{color:var(--soft)}
+  .soon{font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .card .blob{position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;top:-60px;opacity:.7;transition:transform .5s}
+  .card:hover .blob{transform:scale(1.25)}
+  .card>*:not(.blob){position:relative}
+  .c-tusk .icon,.c-tusk .soon,.c-tusk .blob{background:var(--tusk-t)} .c-tusk .icon{color:var(--tusk)} .c-tusk .soon{color:#2A45B8}
+  .c-jma .icon,.c-jma .soon,.c-jma .blob{background:var(--jma-t)} .c-jma .icon{color:var(--jma)} .c-jma .soon{color:#A9461A}
+  .c-seuil .icon,.c-seuil .soon,.c-seuil .blob{background:var(--seuil-t)} .c-seuil .icon{color:var(--seuil)} .c-seuil .soon{color:#2B6B5D}
+  .c-logi .icon,.c-logi .soon,.c-logi .blob{background:var(--logi-t)} .c-logi .icon{color:var(--logi)} .c-logi .soon{color:#24356B}
+  .c-next{grid-column:1/-1;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:20px;background:transparent;border:2px dashed #D9D1C3}
+  .c-next h3{margin:0}.c-next p{flex:1 1 300px}
+  .c-next:hover{box-shadow:none}
+  .c-next .icon{background:#F3EEE5;color:var(--root)}
+
+  /* values */
+  .values{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
+  .vgrid .num{font-family:Fraunces,serif;font-style:italic;font-size:44px;color:var(--root);line-height:1}
+  .vgrid h3{margin:14px 0 8px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px}
+  .vgrid p{margin:0;color:var(--muted);line-height:1.6}
+
+  /* contact */
+  .contact-card{position:relative;overflow:hidden;border-radius:32px;padding:64px 40px;text-align:center;background:linear-gradient(135deg,#FDF0E2 0%,#F4F1FB 50%,#E6F4F1 100%)}
+  .contact-card h2{max-width:720px;margin:0 auto}
+  .contact-card p{margin:18px auto 30px;max-width:520px;font-size:18px;line-height:1.6;color:var(--muted)}
+  .contact-card .btn{background:var(--ink);color:#fff;font-size:18px}
+
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:32px;padding-bottom:40px;font-size:14px;color:var(--soft)}
+  footer .dots{display:flex;gap:6px}
+  footer .dots i{width:10px;height:10px;border-radius:50%}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .branch{stroke-dashoffset:0}.node,.rootnode{opacity:1}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+<link rel="canonical" href="https://orejeen.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orejeen | Data &amp; BI, photo, vidéo et bien-être à Abidjan">
+<meta property="og:description" content="Orejeen, à Abidjan (Côte d'Ivoire), réunit TuskIQ (data, Business Intelligence et formation), JMA Production (photo, vidéo et livestreaming pour vos événements), Le Seuil (bien-être psychologique) et LOGISTIQ (logiciel de gestion pour l’événementiel et la location de matériel).">
+<meta property="og:url" content="https://orejeen.com/">
+<meta property="og:locale" content="en_GB">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Orejeen", "url": "https://orejeen.com/", "logo": "https://orejeen.com/orejeen-share.jpg", "image": "https://orejeen.com/orejeen-share.jpg", "email": "hello@orejeen.com", "telephone": "+225 07 78 72 06 87", "description": "Orejeen, à Abidjan (Côte d'Ivoire), réunit TuskIQ (data, Business Intelligence et formation), JMA Production (photo, vidéo et livestreaming pour vos événements), Le Seuil (bien-être psychologique) et LOGISTIQ (logiciel de gestion pour l’événementiel et la location de matériel).", "address": {"@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI"}, "areaServed": {"@type": "Country", "name": "Côte d'Ivoire"}, "subOrganization": [{"@type": "ProfessionalService", "name": "TUSKIQ", "url": "https://orejeen.com/tuskiq/"}, {"@type": "ProfessionalService", "name": "JMA Production", "url": "https://orejeen.com/jma/"}, {"@type": "Organization", "name": "Le Seuil", "url": "https://orejeen.com/leseuil/"}, {"@type": "SoftwareApplication", "name": "LOGISTIQ", "url": "https://orejeen.com/logistiq/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "publisher": {"@type": "Organization", "name": "Tusk IQ", "url": "https://orejeen.com/tuskiq/"}}]}</script>
+<meta property="og:image" content="https://orejeen.com/orejeen-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orejeen : TuskIQ, JMA Production, Le Seuil et LOGISTIQ à Abidjan">
+<meta property="og:site_name" content="Orejeen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orejeen.com/orejeen-share.jpg">
+</head>
+<body>
+
+<header id="top">
+  <div class="bar" style="max-width:1200px;margin:0 auto">
+    <a class="logo" href="/" aria-label="Orejeen home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="25" r="5" fill="#C98A2B"/><path d="M16 20V12M16 14C16 9 10 8 7 7M16 14C16 9 22 8 25 7M16 12V5" stroke="#1D1B18" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="7" cy="7" r="3" fill="#3B5BDB"/><circle cx="16" cy="4.5" r="3" fill="#E8692A"/><circle cx="25" cy="7" r="3" fill="#3A8A78"/></svg>
+      orejeen
+    </a>
+    <div class="right">
+      <nav class="links" aria-label="Main">
+        <a href="#branches" data-i18n="navBranches">Our businesses</a>
+        <a href="#values" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="pill"><i></i><span data-i18n="pill">A family of businesses</span></span>
+        <h1><span data-i18n="h1a">One root.</span><span><em class="accent" data-i18n="h1b">Many</em> <span style="display:inline" data-i18n="h1c">branches.</span></span></h1>
+        <p class="intro" data-i18n="intro">Orejeen is where our family's ideas grow — from data and technology to media, events and wellbeing. Each business stands on its own, and they all share the same roots.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#branches"><span data-i18n="cta1">Explore our businesses</span> <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#contact" data-i18n="cta2">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="tree">
+        <svg viewBox="0 0 560 470" role="img" aria-label="The Orejeen tree: TuskIQ, JMA Production, Le Seuil and LOGISTIQ grow from one root, with room for new ideas">
+          <path class="branch b1" stroke="#3B5BDB" d="M280 400 C280 320 110 300 110 205"/>
+          <path class="branch b2" stroke="#E8692A" d="M280 400 C280 300 215 230 215 120"/>
+          <path class="branch b3" stroke="#3A8A78" d="M280 400 C280 300 345 230 345 120"/>
+          <path class="branch b4" stroke="#24356B" d="M280 400 C280 320 455 300 455 215"/>
+          <path class="branch b5" stroke="#D9D1C3" stroke-dasharray="6 9" style="stroke-dasharray:6 9;stroke-dashoffset:0;animation:none" d="M280 400 C230 380 80 380 62 318"/>
+
+          <a href="/tuskiq/" aria-label="TuskIQ"><g class="node n1"><circle cx="110" cy="205" r="36" fill="#EDF1FD"/><circle cx="110" cy="205" r="14" fill="#3B5BDB"/><text x="110" y="137" text-anchor="middle">TuskIQ</text><text class="sub" x="110" y="155" text-anchor="middle" data-i18n="tSubTusk">Data &amp; IT</text></g></a>
+          <a href="/jma/" aria-label="JMA Production"><g class="node n2"><circle cx="215" cy="120" r="36" fill="#FDF0E8"/><circle cx="215" cy="120" r="14" fill="#E8692A"/><text x="215" y="52" text-anchor="middle">JMA</text><text class="sub" x="215" y="70" text-anchor="middle" data-i18n="tSubJma">Media &amp; events</text></g></a>
+          <a href="/leseuil/" aria-label="Le Seuil"><g class="node n3"><circle cx="345" cy="120" r="36" fill="#EAF4F1"/><circle cx="345" cy="120" r="14" fill="#3A8A78"/><text x="345" y="52" text-anchor="middle">Le Seuil</text><text class="sub" x="345" y="70" text-anchor="middle" data-i18n="tSubSeuil">Wellbeing</text></g></a>
+          <a href="/logistiq/" aria-label="LOGISTIQ"><g class="node n4"><circle cx="455" cy="215" r="36" fill="#E8EBF5"/><circle cx="455" cy="215" r="14" fill="#24356B"/><circle cx="455" cy="215" r="5" fill="#19A89A"/><text x="455" y="147" text-anchor="middle">LOGISTIQ</text><text class="sub" x="455" y="165" text-anchor="middle" data-i18n="tSubLogi">Event software</text></g></a>
+          <g class="node n5"><circle cx="62" cy="318" r="22" fill="#FBF8F3" stroke="#D9D1C3" stroke-width="2" stroke-dasharray="4 5"/><text x="62" y="325" text-anchor="middle" style="fill:#C98A2B;font-size:22px">+</text><text class="sub" x="62" y="282" text-anchor="middle" data-i18n="tSubNext">Next idea</text></g>
+
+          <g class="rootnode"><circle cx="280" cy="410" r="44" fill="#FFF6E8" stroke="#C98A2B" stroke-width="2"/><circle cx="280" cy="410" r="30" fill="#C98A2B"/><text x="280" y="476" text-anchor="middle" style="font-size:20px">orejeen</text></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <ul>
+        <li data-i18n="k1">Business intelligence</li><li data-i18n="k2">Live streams</li><li data-i18n="k3">Photography</li><li data-i18n="k4">Wellbeing</li><li data-i18n="k5">Data analysis</li><li data-i18n="k6">Podcasts</li><li data-i18n="k7">Drone</li><li data-i18n="k8">Event coverage</li><li data-i18n="k9">Event software</li>
+      </ul>
+      <ul>
+        <li data-i18n="k1">Business intelligence</li><li data-i18n="k2">Live streams</li><li data-i18n="k3">Photography</li><li data-i18n="k4">Wellbeing</li><li data-i18n="k5">Data analysis</li><li data-i18n="k6">Podcasts</li><li data-i18n="k7">Drone</li><li data-i18n="k8">Event coverage</li><li data-i18n="k9">Event software</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="block" id="branches">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow" data-i18n="brEyebrow">Our branches</p>
+          <h2 data-i18n="brTitle">Our businesses, one family.</h2>
+        </div>
+        <p class="lead" data-i18n="brLead">Each one has its own team, its own website and its own way of doing things — and they're all part of Orejeen.</p>
+      </div>
+
+      <div class="cards">
+        <a class="card c-tusk reveal" href="/tuskiq/">
+          <span class="blob" aria-hidden="true"></span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>TuskIQ</h3>
+          <p data-i18n="tusk">IT, business intelligence and data analysis that help companies make better decisions and grow.</p>
+          <div class="foot"><span class="url">orejeen.com/tuskiq</span><span class="soon" data-i18n="visitTusk">Visit →</span></div>
+        </a>
+        <a class="card c-jma reveal" href="/jma/">
+          <span class="blob" aria-hidden="true"></span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span>
+          <h3>JMA Production</h3>
+          <p data-i18n="jma">Event coverage, media, podcasts and live streams — filmed, produced and delivered.</p>
+          <div class="foot"><span class="url">orejeen.com/jma</span><span class="soon" data-i18n="visitJma">Visit →</span></div>
+        </a>
+        <a class="card c-seuil reveal" href="/leseuil/">
+          <span class="blob" aria-hidden="true"></span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8l6 6v12"/><path d="M2 21h20M14 3v6h6"/><circle cx="15" cy="14" r="1"/></svg></span>
+          <h3>Le Seuil</h3>
+          <p data-i18n="seuil">Psychological wellbeing in Abidjan: CBT-inspired self-help programmes to manage anxiety, free resources and a personal journal.</p>
+          <div class="foot"><span class="url">orejeen.com/leseuil</span><span class="soon" data-i18n="visitSeuil">Visit →</span></div>
+        </a>
+        <a class="card c-logi reveal" href="/logistiq/">
+          <span class="blob" aria-hidden="true"></span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/><path d="M7 11v1.5a1 1 0 0 0 1 1M17 11v1.5a1 1 0 0 1-1 1"/></svg></span>
+          <h3>LOGISTIQ</h3>
+          <p data-i18n="logi">Software for event production and equipment rental companies: clients, quotes, events, equipment, crews and transport in one place. Built by Tusk IQ.</p>
+          <div class="foot"><span class="url">orejeen.com/logistiq</span><span class="soon" data-i18n="visitLogi">Visit →</span></div>
+        </a>
+        <article class="card c-next reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <h3 data-i18n="nextTitle">The next idea</h3>
+          <p data-i18n="next">Orejeen keeps growing. New family businesses will join the tree here.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block values" id="values">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow" data-i18n="vEyebrow">What holds us together</p>
+          <h2><span data-i18n="vTitleA">Built by family,</span> <em class="accent" data-i18n="vTitleB">for people.</em></h2>
+        </div>
+      </div>
+      <div class="vgrid">
+        <div class="reveal"><div class="num">01</div><h3 data-i18n="v1t">Family roots</h3><p data-i18n="v1">Every business started as an idea around our table. We take care of our clients the way we take care of each other.</p></div>
+        <div class="reveal"><div class="num">02</div><h3 data-i18n="v2t">Independent branches</h3><p data-i18n="v2">Each business is run on its own, by people who know their field — so you always deal with the right experts.</p></div>
+        <div class="reveal"><div class="num">03</div><h3 data-i18n="v3t">English &amp; French</h3><p data-i18n="v3">We work in both languages, so you can talk to us in the one you're most comfortable with.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <p class="eyebrow" data-i18n="cEyebrow">Say hello</p>
+        <h2 data-i18n="contactTitle">Have an idea, a project or a question?</h2>
+        <p data-i18n="contactText">Write to us and we'll put you in touch with the right business in the family.</p>
+        <a class="btn" href="mailto:hello@orejeen.com">hello@orejeen.com <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Orejeen</span>
+    <span class="dots" aria-hidden="true"><i style="background:#3B5BDB"></i><i style="background:#E8692A"></i><i style="background:#3A8A78"></i><i style="background:#24356B"></i></span>
+    <span><a href="/tuskiq/" title="Data et BI à Abidjan" style="color:inherit">TuskIQ</a> · <a href="/jma/" title="Photo et vidéo à Abidjan" style="color:inherit">JMA Production</a> · <a href="/leseuil/" title="Bien-être psychologique à Abidjan" style="color:inherit">Le Seuil</a> · <a href="/logistiq/" title="Logiciel de gestion pour l’événementiel et la location de matériel" style="color:inherit">LOGISTIQ</a></span>
+  </div>
+</footer>
+
+<script>
+  var COPY = {
+    en: {
+      navBranches:"Our businesses", navAbout:"About", navContact:"Contact",
+      pill:"A family of businesses", h1a:"One root.", h1b:"Many", h1c:"branches.",
+      intro:"Orejeen is where our family's ideas grow — from data and technology to media, events and wellbeing. Each business stands on its own, and they all share the same roots.",
+      cta1:"Explore our businesses", cta2:"Get in touch",
+      tSubTusk:"Data & IT", tSubJma:"Media & events", tSubSeuil:"Wellbeing", tSubLogi:"Event software", tSubNext:"Next idea",
+      k1:"Business intelligence", k2:"Live streams", k3:"Photography", k4:"Wellbeing", k5:"Data analysis", k6:"Podcasts", k7:"Drone", k8:"Event coverage", k9:"Event software",
+      brEyebrow:"Our branches", brTitle:"Our businesses, one family.",
+      brLead:"Each one has its own team, its own website and its own way of doing things — and they're all part of Orejeen.",
+      tusk:"IT, business intelligence and data analysis that help companies make better decisions and grow.",
+      jma:"Event coverage, media, podcasts and live streams — filmed, produced and delivered.",
+      soon:"Coming soon", visitTusk:"Visit →", visitJma:"Visit →", visitSeuil:"Visit →", visitLogi:"Visit →", logi:"Software for event production and equipment rental companies: clients, quotes, events, equipment, crews and transport in one place. Built by Tusk IQ.", seuil:"Psychological wellbeing in Abidjan: CBT-inspired self-help programmes to manage anxiety, free resources and a personal journal.", nextTitle:"The next idea", next:"Orejeen keeps growing. New family businesses will join the tree here.",
+      vEyebrow:"What holds us together", vTitleA:"Built by family,", vTitleB:"for people.",
+      v1t:"Family roots", v1:"Every business started as an idea around our table. We take care of our clients the way we take care of each other.",
+      v2t:"Independent branches", v2:"Each business is run on its own, by people who know their field — so you always deal with the right experts.",
+      v3t:"English & French", v3:"We work in both languages, so you can talk to us in the one you're most comfortable with.",
+      cEyebrow:"Say hello", contactTitle:"Have an idea, a project or a question?",
+      contactText:"Write to us and we'll put you in touch with the right business in the family."
+    },
+    fr: {
+      navBranches:"Nos entreprises", navAbout:"À propos", navContact:"Contact",
+      pill:"Une famille d'entreprises", h1a:"Une racine.", h1b:"Nos", h1c:"branches grandissent.",
+      intro:"Orejeen, c'est là où grandissent les idées de notre famille — de la data et de la technologie aux médias, à l'événementiel et au bien-être. Chaque entreprise est indépendante, et toutes partagent les mêmes racines.",
+      cta1:"Découvrir nos entreprises", cta2:"Nous contacter",
+      tSubTusk:"Data & IT", tSubJma:"Médias & événements", tSubSeuil:"Bien-être", tSubLogi:"Logiciel événementiel", tSubNext:"Prochaine idée",
+      k1:"Business intelligence", k2:"Diffusions en direct", k3:"Photographie", k4:"Bien-être", k5:"Analyse de données", k6:"Podcasts", k7:"Drone", k8:"Couverture d'événements", k9:"Logiciel événementiel",
+      brEyebrow:"Nos branches", brTitle:"Nos entreprises, une famille.",
+      brLead:"Chacune a son équipe, son site et sa façon de faire — et toutes font partie d'Orejeen.",
+      tusk:"Informatique, business intelligence et analyse de données pour aider les entreprises à mieux décider et à grandir.",
+      jma:"Couverture d'événements, médias, podcasts et diffusions en direct — filmés, produits et livrés.",
+      soon:"Bientôt", visitTusk:"Découvrir →", visitJma:"Découvrir →", visitSeuil:"Découvrir →", visitLogi:"Découvrir →", logi:"Le logiciel des entreprises d’événementiel et de location de matériel : clients, devis, événements, matériel, équipes et transport au même endroit. Conçu par Tusk IQ.", seuil:"Bien-être psychologique à Abidjan : programmes d’auto-assistance inspirés des TCC pour gérer l’anxiété, ressources gratuites et journal personnel.", nextTitle:"La prochaine idée", next:"Orejeen continue de grandir. Les nouvelles entreprises de la famille rejoindront l'arbre ici.",
+      vEyebrow:"Ce qui nous unit", vTitleA:"Construit en famille,", vTitleB:"pour les gens.",
+      v1t:"Des racines familiales", v1:"Chaque entreprise est née d'une idée autour de notre table. Nous prenons soin de nos clients comme nous prenons soin les uns des autres.",
+      v2t:"Des branches indépendantes", v2:"Chaque entreprise est gérée de façon indépendante, par des personnes qui connaissent leur domaine — vous parlez toujours aux bons experts.",
+      v3t:"Anglais & français", v3:"Nous travaillons dans les deux langues : parlez-nous dans celle qui vous convient le mieux.",
+      cEyebrow:"Dites bonjour", contactTitle:"Une idée, un projet ou une question ?",
+      contactText:"Écrivez-nous et nous vous mettrons en relation avec la bonne entreprise de la famille."
+    }
+  };
+  function setLang(lang){
+    var t = COPY[lang] || COPY.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if (t[k] != null) el.textContent = t[k];
+    });
+    document.querySelectorAll(".lang button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    try { localStorage.setItem("orejeen-lang", lang); } catch(e){}
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+  });
+  var saved = null; try { saved = localStorage.getItem("orejeen-lang"); } catch(e){}
+  setLang(saved || ((navigator.language||"").toLowerCase().indexOf("fr")===0 ? "fr" : "en"));
+
+  // header border on scroll
+  var hdr = document.getElementById("top");
+  window.addEventListener("scroll", function(){ hdr.classList.toggle("scrolled", window.scrollY > 8); }, {passive:true});
+
+  // reveal on scroll
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el, i){ el.style.transitionDelay = (i % 5) * 70 + "ms"; io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /logistiq/app/
+Disallow: /logistiq/admin/
+
+Sitemap: https://orejeen.com/sitemap.xml

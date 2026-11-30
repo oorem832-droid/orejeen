@@ -1,0 +1,2 @@
+{"name":"LOGISTIQ","short_name":"LOGISTIQ","start_url":"/logistiq/app/","scope":"/logistiq/app/","display":"standalone","background_color":"#10182B","theme_color":"#10182B",
+ "icons":[{"src":"/logistiq/assets/mark.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
